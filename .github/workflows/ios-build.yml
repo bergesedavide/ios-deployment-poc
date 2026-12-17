@@ -26,6 +26,13 @@ jobs:
           cp pubspec.yaml ios-host/pubspec.yaml
           cp pubspec.lock ios-host/pubspec.lock
           cp -R lib ios-host/lib
+          rm -rf ios-host/test
+          if [ -d test ]; then cp -R test ios-host/test; fi
+          if [ -f analysis_options.yaml ]; then
+            cp analysis_options.yaml ios-host/analysis_options.yaml
+          else
+            rm -f ios-host/analysis_options.yaml
+          fi
 
       - run: flutter pub get
         working-directory: ios-host
