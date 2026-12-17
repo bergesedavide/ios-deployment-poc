@@ -1,0 +1,61 @@
+name: iOS unsigned build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      # Generate the standard Xcode host project on the macOS runner.
+      - name: Generate iOS host project
+        run: flutter create --platforms=ios --org com.example --project-name ios_deployment_test ios-host
+      - name: Copy app sources into host project
+        run: |
+          cp pubspec.yaml ios-host/pubspec.yaml
+          cp pubspec.lock ios-host/pubspec.lock
+          cp -R lib ios-host/lib
+
+      - run: flutter pub get
+        working-directory: ios-host
+      - name: Analyze Dart code
+        run: flutter analyze
+        working-directory: ios-host
+      - name: Run Flutter tests
+        run: flutter test
+        working-directory: ios-host
+      - run: flutter build ios --release --no-codesign
+        working-directory: ios-host
+      - name: Package unsigned app for sideloading tools
+        run: |
+          test -d ios-host/build/ios/iphoneos/Runner.app
+          APP=ios-host/build/ios/iphoneos/Runner.app
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$APP/Info.plist")
+          test "$BUNDLE_ID" = 'com.example.iosDeploymentTest'
+          test "$EXECUTABLE" = 'Runner'
+          test -x "$APP/Runner"
+          mkdir -p Payload
+          ditto "$APP" Payload/Runner.app
+          ditto -c -k --sequesterRsrc --keepParent Payload ios_deployment_test-unsigned.ipa
+          unzip -t ios_deployment_test-unsigned.ipa
+          unzip -Z1 ios_deployment_test-unsigned.ipa | grep -Fx 'Payload/Runner.app/Info.plist'
+          unzip -Z1 ios_deployment_test-unsigned.ipa | grep -Fx 'Payload/Runner.app/Runner'
+          echo "Bundle identifier: $BUNDLE_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios_deployment_test-unsigned
+          path: ios_deployment_test-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
