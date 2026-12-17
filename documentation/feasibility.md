@@ -7,7 +7,7 @@ Aggiornato al 17 dicembre 2026. Il flusso Ubuntu → GitHub Actions macOS → IP
 | Passo | Esito | Note |
 |---|---|---|
 | Codice Flutter su Ubuntu | Sì | Flutter 3.50.0/Dart 3.14.0 installati in `~/develop/flutter`; analisi e test SQLite passati. |
-| Compilazione iOS | Sì, su macOS hosted | GitHub Actions fornisce runner macOS; la build unsigned non contiene un certificato personale. |
+| Compilazione iOS | Prevista, non ancora eseguita | Il workflow usa il runner standard hosted `macos-15`; il primo run produrrà la verifica concreta. |
 | Firma gratuita su Ubuntu | Dichiarata, non verificata | Impactor documenta l'uso di Apple Account per richiedere certificato/profilo e firmare localmente; il repository originale è ora archiviato. |
 | Installazione USB | Supportata dal progetto, non verificata qui | Impactor usa la libreria `idevice` per installare dopo la firma. `ideviceinstaller` non è necessario al percorso integrato. |
 | Rinnovo | Possibile manualmente, con riserve | Il profilo Personal Team dura 7 giorni. Impactor dichiara auto-refresh in test e Linux refresh su USB con limitazioni. |
@@ -59,7 +59,7 @@ L'AppImage ufficiale x86_64 v2.7.3 è stata verificata tramite il suo SHA-256. I
 
 ## Costi
 
-Impactor v2.7.3 AppImage, Flutter, SQLite e Personal Team non hanno costi di licenza. Il repository richiesto è privato: GitHub include compute mensile in base al piano, ma l'uso macOS di un repository privato può eccedere l'inclusione ed essere fatturato. Per mantenere il budget a zero, prima di eseguire Actions impostare un budget con arresto dell'utilizzo a zero spesa aggiuntiva e verificare il limite del piano; se l'inclusione termina, i job devono fermarsi. Non avviare run finché il controllo di spesa non è impostato. [GitHub: uso e fatturazione Actions](https://docs.github.com/en/actions/concepts/billing-and-usage), [quote incluse](https://docs.github.com/en/billing/reference/product-usage-included)
+Impactor v2.7.3 AppImage, Flutter, SQLite e Personal Team non hanno costi di licenza. Il repository è pubblico e il workflow usa il runner standard `macos-15`: GitHub dichiara gratuiti e senza limite d'uso i runner standard hosted per repository pubblici. Le macchine macOS di dimensione maggiore sono fatturate, ma non sono selezionate dal workflow. [GitHub: runner standard e fatturazione](https://docs.github.com/en/actions/concepts/billing-and-usage), [etichette runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 
 ## Fonti
 

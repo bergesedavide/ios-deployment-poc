@@ -28,7 +28,7 @@ Fonti: [installazione manuale Flutter per Linux](https://docs.flutter.dev/instal
 
 ## Avviare la build e scaricare l'artefatto
 
-Prima il progetto deve essere caricato in un repository GitHub che contenga il workflow. Per questo progetto il repository richiesto è privato; i runner macOS dei repository privati consumano la quota mensile inclusa e possono generare addebiti una volta superata. Prima del primo run, impostare un budget che arresti l'utilizzo prima di qualsiasi spesa aggiuntiva. Se la quota gratuita termina, non rilanciare il job. Dal repository GitHub:
+Il repository GitHub è pubblico. Il workflow usa il runner standard `macos-15`, che GitHub dichiara gratuito e senza limite d'uso per repository pubblici. Non usa macOS larger runners (a pagamento). L'artefatto resta disponibile per 14 giorni. Dal repository GitHub:
 
 1. Aprire **Actions** e selezionare **iOS unsigned build**.
 2. Avviare **Run workflow** per il branch desiderato, oppure generare un evento push/ pull request previsto dal file YAML.
