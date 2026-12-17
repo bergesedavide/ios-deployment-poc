@@ -25,6 +25,7 @@ jobs:
         run: |
           cp pubspec.yaml ios-host/pubspec.yaml
           cp pubspec.lock ios-host/pubspec.lock
+          rm -rf ios-host/lib
           cp -R lib ios-host/lib
           rm -rf ios-host/test
           if [ -d test ]; then cp -R test ios-host/test; fi
