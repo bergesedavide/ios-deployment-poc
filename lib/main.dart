@@ -65,7 +65,10 @@ class _CounterPageState extends State<CounterPage> {
         appBar: AppBar(title: const Text('iOS Deployment Test')),
         body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text('Contatore', style: Theme.of(context).textTheme.titleLarge),
+            Text('TEST AGGIORNAMENTO 2',
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text('Contatore', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             Text('$_count', style: Theme.of(context).textTheme.displayLarge),
             const SizedBox(height: 16),
@@ -76,6 +79,8 @@ class _CounterPageState extends State<CounterPage> {
             ),
             const SizedBox(height: 24),
             Text('Versione: $_version'),
+            const SizedBox(height: 8),
+            const Text('Database SQLite: invariato'),
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text('Errore database: $_error', textAlign: TextAlign.center),
